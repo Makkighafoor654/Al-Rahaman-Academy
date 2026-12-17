@@ -49,9 +49,12 @@ export async function POST(request) {
     const count = await sanityWriteClient.fetch(`count(*[_type == "student" && submittedAt >= $start])`, { start: `${year}-01-01T00:00:00Z` });
     const registrationId = `ARE-${year}-${String(count + 1).padStart(4, '0')}`;
 
+    const optionalFields = Object.fromEntries(
+      Object.entries(data).filter(([, value]) => value !== undefined && value !== ''),
+    );
     const document = {
       _type: 'student',
-      ...data,
+      ...optionalFields,
       status: 'new',
       submittedAt: new Date().toISOString(),
       registrationId,
