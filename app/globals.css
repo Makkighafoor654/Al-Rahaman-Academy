@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --deep-blue: #0B2A6F;
+  --bright-blue: #1D4ED8;
+  --light-blue: #E8F0FE;
+  --yellow: #FACC15;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; color: #172033; background: #fff; font-family: Arial, sans-serif; }
+button, input, select, textarea { font: inherit; }
+.focus-ring:focus-visible { outline: 3px solid rgba(29,78,216,.35); outline-offset: 2px; }
+.section-shell { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+.card-shadow { box-shadow: 0 12px 35px rgba(11,42,111,.10); }

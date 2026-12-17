@@ -1,0 +1,35 @@
+export default {
+  name: 'student',
+  title: 'Admission Applications',
+  type: 'document',
+  fields: [
+    { name: 'studentName', title: 'Student Name', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'fatherName', title: "Father's Name", type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'contactNumber', title: 'Contact Number', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'whatsappNumber', title: 'WhatsApp Number', type: 'string', validation: (Rule) => Rule.required() },
+    { name: 'address', title: 'Address', type: 'text', validation: (Rule) => Rule.required() },
+    { name: 'photo', title: 'Student Photo', type: 'image', options: { hotspot: true } },
+    { name: 'education', title: 'Education', type: 'string', options: { list: ['below-matric','matric','intermediate','other'] } },
+    { name: 'educationOther', title: 'Other Education', type: 'string' },
+    { name: 'age', title: 'Age', type: 'number' },
+    { name: 'gender', title: 'Gender', type: 'string', options: { list: ['male','female'] } },
+    { name: 'courses', title: 'Courses', type: 'array', of: [{ type: 'string' }] },
+    { name: 'session', title: 'Preferred Session', type: 'string', options: { list: ['girls','boys'] } },
+    { name: 'interests', title: 'Special Interests', type: 'array', of: [{ type: 'string' }] },
+    { name: 'interestOther', title: 'Other Interest', type: 'string' },
+    { name: 'declarationAccepted', title: 'Declaration Accepted', type: 'boolean' },
+    { name: 'studentSignatureName', title: 'Student Signature Name', type: 'string' },
+    { name: 'parentSignatureName', title: 'Parent Signature Name', type: 'string' },
+    { name: 'declarationDate', title: 'Declaration Date', type: 'date' },
+    { name: 'status', title: 'Status', type: 'string', initialValue: 'new', options: { list: ['new','contacted','enrolled','rejected'] } },
+    { name: 'adminNotes', title: 'Admin Notes', type: 'text' },
+    { name: 'submittedAt', title: 'Submitted At', type: 'datetime' },
+    { name: 'registrationId', title: 'Registration ID', type: 'string' },
+  ],
+  preview: {
+    select: { title: 'studentName', subtitle: 'registrationId', media: 'photo', status: 'status' },
+    prepare({ title, subtitle, media, status }) {
+      return { title, subtitle: `${subtitle || ''} - ${status || 'new'}`, media };
+    },
+  },
+};
